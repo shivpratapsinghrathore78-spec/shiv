@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJPUTI DRESS — Fresh Finds, Best Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+  :root{
+    --maroon:#7A1F2B;
+    --maroon-dark:#4E1119;
+    --gold:#C9962C;
+    --gold-bright:#E8B34D;
+    --cream:#FBF3E4;
+    --ivory:#FFFDF8;
+    --ink:#2A1B14;
+    --whatsapp:#25D366;
+    --shadow: 0 10px 30px rgba(78,17,25,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins', sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{ font-family:'Yeseva One', serif; }
+
+  /* ---------- Scalloped / bandhani-style divider (signature element) ---------- */
+  .scallop{
+    height:22px;
+    width:100%;
+    background-image: radial-gradient(circle at 11px 0px, transparent 10px, var(--ivory) 11px);
+    background-size: 22px 22px;
+    background-repeat: repeat-x;
+    background-position: top;
+  }
+  .scallop.flip{
+    transform: rotate(180deg);
+  }
+  .scallop-gold{
+    height:22px;
+    width:100%;
+    background-image: radial-gradient(circle at 11px 22px, transparent 10px, var(--maroon) 11px);
+    background-size: 22px 22px;
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--maroon-dark);
+    color:var(--gold-bright);
+    text-align:center;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    padding:8px 12px;
+    font-weight:600;
+  }
+
+  /* ---------- Header ---------- */
+  header.brandbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 20px;
+    background:var(--ivory);
+    position:sticky;
+    top:0;
+    z-index:40;
+    border-bottom:1px solid rgba(122,31,43,0.08);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:conic-gradient(from 180deg, var(--maroon), var(--gold), var(--maroon));
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ivory); font-family:'Yeseva One',serif; font-size:16px;
+    box-shadow: var(--shadow);
+  }
+  .brand-name{
+    font-family:'Yeseva One', serif;
+    font-size:19px;
+    color:var(--maroon);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:78vh;
+    display:flex;
+    align-items:flex-end;
+    background-size:cover;
+    background-position:center;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(78,17,25,0.15) 0%, rgba(42,16,19,0.55) 55%, rgba(30,10,13,0.88) 100%);
+    z-index:1;
+  }
+  .hero-content{
+    position:relative; z-index:2;
+    padding:48px 24px 56px;
+    color:var(--ivory);
+    max-width:720px;
+  }
+  .hero-eyebrow{
+    display:inline-block;
+    color:var(--gold-bright);
+    font-size:12.5px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 8vw, 4.2rem);
+    line-height:1.02;
+    margin-bottom:14px;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  }
+  .hero p.tagline{
+    font-size:clamp(1rem, 2.6vw, 1.2rem);
+    line-height:1.6;
+    max-width:520px;
+    margin-bottom:26px;
+    color:#F6E9D4;
+  }
+  .btn-shopnow{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold));
+    color:var(--maroon-dark);
+    border:none;
+    padding:15px 34px;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    border-radius:30px;
+    cursor:pointer;
+    letter-spacing:0.02em;
+    box-shadow: 0 8px 24px rgba(201,150,44,0.45);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-shopnow:hover{ transform:translateY(-2px); box-shadow:0 12px 28px rgba(201,150,44,0.55);}
+  .btn-shopnow:active{ transform:translateY(0); }
+
+  /* ---------- Section headings ---------- */
+  .section{
+    padding:52px 20px 60px;
+    background:var(--ivory);
+  }
+  .section.alt{ background:var(--cream); }
+  .section-head{
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .section-head .eyebrow{
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:0.2em;
+    font-size:12px;
+    text-transform:uppercase;
+  }
+  .section-head h2{
+    font-size:clamp(1.7rem, 5vw, 2.4rem);
+    color:var(--maroon);
+    margin-top:6px;
+  }
+
+  /* ---------- Product carousel ---------- */
+  .carousel-wrap{
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .carousel{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    scroll-snap-type: x mandatory;
+    padding:8px 4px 20px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .carousel::-webkit-scrollbar{ height:8px; }
+  .carousel::-webkit-scrollbar-thumb{ background:var(--gold); border-radius:8px; }
+  .carousel::-webkit-scrollbar-track{ background:var(--cream); }
+
+  .product-card{
+    scroll-snap-align:start;
+    flex:0 0 240px;
+    background:var(--ivory);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(122,31,43,0.08);
+    display:flex; flex-direction:column;
+    transition:transform .25s ease;
+  }
+  .product-card:hover{ transform:translateY(-6px); }
+  .product-img-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio: 3/4;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .product-img-wrap img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .product-card:hover .product-img-wrap img{ transform:scale(1.06); }
+  .product-tag{
+    position:absolute; top:10px; left:10px;
+    background:var(--maroon);
+    color:var(--gold-bright);
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    padding:4px 10px;
+    border-radius:20px;
+  }
+  .product-info{
+    padding:14px 14px 16px;
+    display:flex; flex-direction:column; gap:8px; flex:1;
+  }
+  .product-name{
+    font-weight:600;
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.3;
+  }
+  .product-price{
+    font-family:'Yeseva One', serif;
+    color:var(--maroon);
+    font-size:18px;
+  }
+  .btn-add{
+    margin-top:auto;
+    background:var(--maroon);
+    color:var(--ivory);
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:600;
+    font-size:13.5px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .btn-add:hover{ background:var(--maroon-dark); }
+  .btn-add:active{ transform:scale(0.97); }
+  .btn-add.added{ background:#3F7D45; }
+
+  .carousel-arrows{
+    display:flex; justify-content:center; gap:14px; margin-top:6px;
+  }
+  .arrow-btn{
+    width:38px; height:38px; border-radius:50%;
+    border:1.5px solid var(--maroon);
+    background:var(--ivory);
+    color:var(--maroon);
+    font-size:16px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .2s ease;
+  }
+  .arrow-btn:hover{ background:var(--maroon); color:var(--ivory); }
+
+  /* ---------- Trust strip ---------- */
+  .trust-strip{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:28px;
+    max-width:900px; margin:0 auto;
+    text-align:center;
+  }
+  .trust-item{ flex:1 1 140px; }
+  .trust-item .ic{ font-size:26px; margin-bottom:8px; display:block; }
+  .trust-item .lbl{ font-size:13px; font-weight:600; color:var(--maroon-dark); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--maroon-dark);
+    color:#EAD9C6;
+    padding:38px 20px 90px;
+    text-align:center;
+  }
+  footer .brand-name{ color:var(--gold-bright); }
+  footer p{ font-size:13px; margin-top:10px; color:#CBB7A4; }
+  footer .foot-email{ color:var(--gold-bright); text-decoration:none; }
+
+  /* ---------- Floating buttons ---------- */
+  .floating-stack{
+    position:fixed;
+    bottom:20px; right:20px;
+    z-index:60;
+    display:flex; flex-direction:column; gap:14px;
+    align-items:flex-end;
+  }
+  .fab{
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,0.28);
+    cursor:pointer;
+    border:none;
+    font-size:26px;
+    position:relative;
+    transition:transform .2s ease;
+  }
+  .fab:hover{ transform:scale(1.06); }
+  .fab-cart{ background:var(--maroon); color:var(--gold-bright); }
+  .fab-wa{ background:var(--whatsapp); color:#fff; text-decoration:none; }
+  .cart-badge{
+    position:absolute; top:-4px; right:-4px;
+    background:var(--gold-bright);
+    color:var(--maroon-dark);
+    font-size:11px; font-weight:800;
+    width:21px; height:21px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--ivory);
+  }
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(42,16,19,0.55);
+    z-index:70;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .drawer{
+    position:fixed; top:0; right:0;
+    height:100%; width:100%; max-width:420px;
+    background:var(--ivory);
+    z-index:80;
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    display:flex; flex-direction:column;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.25);
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    background:var(--maroon);
+    color:var(--ivory);
+    padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .drawer-head h3{ font-family:'Yeseva One',serif; font-size:19px; }
+  .drawer-close{
+    background:none; border:none; color:var(--gold-bright);
+    font-size:24px; cursor:pointer; line-height:1;
+  }
+  .drawer-body{
+    flex:1; overflow-y:auto; padding:16px 18px;
+  }
+  .cart-item{
+    display:flex; gap:12px; padding:12px 0;
+    border-bottom:1px solid rgba(122,31,43,0.1);
+  }
+  .cart-item img{
+    width:58px; height:70px; object-fit:cover; border-radius:8px; flex-shrink:0;
+  }
+  .cart-item-info{ flex:1; }
+  .cart-item-name{ font-weight:600; font-size:13.5px; margin-bottom:4px; }
+  .cart-item-price{ color:var(--maroon); font-weight:700; font-size:13px; }
+  .qty-row{
+    display:flex; align-items:center; gap:8px; margin-top:8px;
+  }
+  .qty-btn{
+    width:24px; height:24px; border-radius:50%;
+    border:1px solid var(--maroon); background:var(--ivory); color:var(--maroon);
+    cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center;
+  }
+  .qty-val{ font-size:13px; font-weight:600; min-width:16px; text-align:center; }
+  .remove-btn{
+    margin-left:auto; background:none; border:none; color:#A33; font-size:12px; cursor:pointer; text-decoration:underline;
+  }
+  .cart-empty{
+    text-align:center; color:#9c8577; padding:40px 10px; font-size:14px;
+  }
+
+  .drawer-form{
+    border-top:2px dashed rgba(122,31,43,0.18);
+    padding-top:14px; margin-top:8px;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .drawer-form .form-row{ display:flex; gap:10px; }
+  .drawer-form label{
+    font-size:11.5px; font-weight:700; color:var(--maroon-dark);
+    text-transform:uppercase; letter-spacing:0.04em;
+    margin-bottom:4px; display:block;
+  }
+  .field{ flex:1; }
+  .drawer-form input{
+    width:100%;
+    padding:10px 12px;
+    border:1.4px solid #E4D3C2;
+    border-radius:9px;
+    font-family:'Poppins',sans-serif;
+    font-size:13.5px;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .drawer-form input:focus{
+    outline:none; border-color:var(--gold);
+    background:var(--ivory);
+  }
+  .form-error{ font-size:11.5px; color:#B23; min-height:14px; }
+
+  .drawer-foot{
+    padding:16px 18px 22px;
+    border-top:1px solid rgba(122,31,43,0.1);
+    background:var(--cream);
+  }
+  .total-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:12px;
+  }
+  .total-row .lbl{ font-size:13.5px; font-weight:600; color:var(--maroon-dark); }
+  .total-row .amt{ font-family:'Yeseva One',serif; font-size:22px; color:var(--maroon); }
+  .btn-send{
+    width:100%;
+    background:linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+    color:var(--ivory);
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:opacity .2s ease;
+  }
+  .btn-send:disabled{ opacity:0.6; cursor:not-allowed; }
+  .send-status{
+    text-align:center; font-size:12.5px; margin-top:8px; min-height:16px; font-weight:600;
+  }
+  .send-status.ok{ color:#2E7D32; }
+  .send-status.err{ color:#C62828; }
+
+  @media (min-width: 720px){
+    .product-card{ flex:0 0 260px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">✨ FREE DELIVERY ON PREPAID ORDERS &nbsp;•&nbsp; DM ON WHATSAPP FOR CUSTOM SIZE ✨</div>
+
+<header class="brandbar">
+  <div class="brand">
+    <div class="brand-mark">R</div>
+    <div class="brand-name">RAJPUTI DRESS</div>
+  </div>
+  <button class="btn-shopnow" style="padding:9px 18px; font-size:13px;" onclick="scrollToProducts()">Shop Now</button>
+</header>
+
+<!-- ---------------- HERO ---------------- -->
+<section class="hero" style="background-image:url('https://i.ibb.co/wrs9Q6yz/istockphoto-2153511740-1024x1024.jpg');">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Rajasthan • Straight From The Bazaar</span>
+    <h1>RAJPUTI DRESS</h1>
+    <p class="tagline">Fresh Finds, Best Prices ✨<br>Trendy clothes, amazing styles aur pocket-friendly prices! 🛍️👗</p>
+    <button class="btn-shopnow" onclick="scrollToProducts()">Shop Now ↓</button>
+  </div>
+</section>
+<div class="scallop-gold"></div>
+
+<!-- ---------------- PRODUCTS ---------------- -->
+<section class="section" id="products">
+  <div class="section-head">
+    <span class="eyebrow">Handpicked This Week</span>
+    <h2>Our Collection</h2>
+  </div>
+
+  <div class="carousel-wrap">
+    <div class="carousel" id="carousel">
+      <!-- product cards injected by JS -->
+    </div>
+    <div class="carousel-arrows">
+      <button class="arrow-btn" onclick="scrollCarousel(-1)">‹</button>
+      <button class="arrow-btn" onclick="scrollCarousel(1)">›</button>
+    </div>
+  </div>
+</section>
+
+<div class="scallop" style="background:var(--cream); background-image: radial-gradient(circle at 11px 0px, transparent 10px, var(--ivory) 11px);"></div>
+
+<!-- ---------------- TRUST STRIP ---------------- -->
+<section class="section alt">
+  <div class="trust-strip">
+    <div class="trust-item"><span class="ic">🚚</span><span class="lbl">Fast Shipping<br>Pan India</span></div>
+    <div class="trust-item"><span class="ic">💯</span><span class="lbl">Quality<br>Checked</span></div>
+    <div class="trust-item"><span class="ic">↩️</span><span class="lbl">Easy<br>Exchange</span></div>
+    <div class="trust-item"><span class="ic">💬</span><span class="lbl">WhatsApp<br>Support</span></div>
+  </div>
+</section>
+
+<!-- ---------------- FOOTER ---------------- -->
+<footer>
+  <div class="brand-name" style="font-family:'Yeseva One',serif; font-size:20px;">RAJPUTI DRESS</div>
+  <p>Fresh Finds, Best Prices ✨ Trendy clothes, amazing styles aur pocket-friendly prices!</p>
+  <p>Order queries: <a class="foot-email" href="mailto:shivshivpratap429@gmail.com">shivshivpratap429@gmail.com</a></p>
+  <p>© <span id="year"></span> Rajputi Dress. All rights reserved.</p>
+</footer>
+
+<!-- ---------------- FLOATING BUTTONS ---------------- -->
+<div class="floating-stack">
+  <button class="fab fab-cart" onclick="openDrawer()" aria-label="Open cart">
+    🛒
+    <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+  <a class="fab fab-wa" href="https://wa.me/919251066534" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.15-4.94-4.35-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.14.26.1 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></svg>
+  </a>
+</div>
+
+<!-- ---------------- CART DRAWER ---------------- -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <!-- cart items injected here -->
+
+    <form class="drawer-form" id="orderForm">
+      <div class="field">
+        <label for="custName">Full Name</label>
+        <input type="text" id="custName" placeholder="e.g. Priya Sharma" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="custPhone">Phone Number</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile" required pattern="[0-9]{10}" maxlength="10">
+        </div>
+        <div class="field">
+          <label for="custPin">PIN Code</label>
+          <input type="text" id="custPin" placeholder="6-digit PIN" required pattern="[0-9]{6}" maxlength="6">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="custState">State</label>
+          <input type="text" id="custState" placeholder="e.g. Rajasthan" required>
+        </div>
+        <div class="field">
+          <label for="custCity">City / Town / Village</label>
+          <input type="text" id="custCity" placeholder="e.g. Jaipur" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="custHouse">House / Flat Number &amp; Street</label>
+        <input type="text" id="custHouse" placeholder="e.g. House No. 12, Near Ram Mandir" required>
+      </div>
+      <div class="form-error" id="formError"></div>
+    </form>
+  </div>
+
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span class="lbl">Total (<span id="itemCount">0</span> items)</span>
+      <span class="amt" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-send" id="sendBtn" onclick="sendOrder()">📩 Send Order</button>
+    <div class="send-status" id="sendStatus"></div>
+  </div>
+</aside>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* =====================================================
+   1) PRODUCT DATA
+   ===================================================== */
+const PRODUCTS = [
+  {
+    id: 'p1',
+    name: 'Rajputi Traditional Suit Set',
+    price: 1299,
+    img: 'https://i.ibb.co/mV8K4Gsq/Screenshot-2026-07-27-230953.png',
+    tag: 'Bestseller'
+  },
+  {
+    id: 'p2',
+    name: 'Embroidered Ethnic Kurti',
+    price: 899,
+    img: 'https://i.ibb.co/84mbkVdH/Screenshot-2026-07-27-230937.png',
+    tag: 'New'
+  },
+  {
+    id: 'p3',
+    name: 'Printed Festive Dress',
+    price: 1099,
+    img: 'https://i.ibb.co/7JsQCKkW/Screenshot-2026-07-27-231025.png',
+    tag: 'Trending'
+  },
+  {
+    id: 'p4',
+    name: 'Designer Party Wear Outfit',
+    price: 1599,
+    img: 'https://i.ibb.co/hx84t0Vs/Screenshot-2026-07-27-231008.png',
+    tag: 'Limited'
+  }
+];
+
+/* =====================================================
+   2) EMAILJS CONFIG  —  ⚠️ REPLACE WITH YOUR OWN KEYS
+   Sign up free at https://www.emailjs.com
+   1. Add an Email Service (Gmail) connected to
+      shivshivpratap429@gmail.com  ->  copy the "Service ID"
+   2. Create an Email Template with variables matching the ones
+      used below (customer_name, customer_phone, pin_code, state,
+      city, house_number, order_items, order_total) -> copy "Template ID"
+   3. Copy your Public Key from Account > API Keys
+   ===================================================== */
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const SHOP_OWNER_EMAIL    = 'shivshivpratap429@gmail.com';
+
+if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+/* =====================================================
+   3) CART STATE (in-memory)
+   ===================================================== */
+let cart = {}; // { productId: qty }
+
+function scrollToProducts(){
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function renderCarousel(){
+  const wrap = document.getElementById('carousel');
+  wrap.innerHTML = PRODUCTS.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="product-tag">${p.tag}</span>
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">₹${p.price}</div>
+        <button class="btn-add" id="add-${p.id}" onclick="addToCart('${p.id}')">
+          <span>＋</span> Add to Cart
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function scrollCarousel(dir){
+  const wrap = document.getElementById('carousel');
+  wrap.scrollBy({ left: dir * 260, behavior:'smooth' });
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  const btn = document.getElementById('add-'+id);
+  if(btn){
+    btn.classList.add('added');
+    btn.innerHTML = '✓ Added';
+    setTimeout(()=>{
+      btn.classList.remove('added');
+      btn.innerHTML = '<span>＋</span> Add to Cart';
+    }, 900);
+  }
+}
+
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  cart[id] += delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+
+function removeItem(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function getCartEntries(){
+  return Object.keys(cart).map(id => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return { ...p, qty: cart[id] };
+  });
+}
+
+function getTotal(){
+  return getCartEntries().reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function getItemCount(){
+  return Object.values(cart).reduce((a,b)=>a+b, 0);
+}
+
+function updateCartUI(){
+  const count = getItemCount();
+  document.getElementById('cartBadge').textContent = count;
+  document.getElementById('itemCount').textContent = count;
+  document.getElementById('cartTotal').textContent = '₹' + getTotal();
+
+  const body = document.getElementById('drawerBody');
+  const entries = getCartEntries();
+  const form = document.getElementById('orderForm');
+
+  let itemsHtml;
+  if(entries.length === 0){
+    itemsHtml = `<div class="cart-empty">Your cart is empty 🛍️<br>Add some pretty pieces!</div>`;
+  } else {
+    itemsHtml = entries.map(item => `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price*item.qty}</div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+            <span class="qty-val">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+            <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  body.innerHTML = itemsHtml;
+  body.appendChild(form); // keep the form after the item list
+}
+
+/* =====================================================
+   4) DRAWER OPEN / CLOSE
+   ===================================================== */
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* =====================================================
+   5) SEND ORDER VIA EMAILJS
+   ===================================================== */
+function sendOrder(){
+  const errEl = document.getElementById('formError');
+  const statusEl = document.getElementById('sendStatus');
+  statusEl.textContent = '';
+  statusEl.className = 'send-status';
+  errEl.textContent = '';
+
+  const entries = getCartEntries();
+  if(entries.length === 0){
+    errEl.textContent = 'Your cart is empty — add an item first.';
+    return;
+  }
+
+  const name  = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const pin   = document.getElementById('custPin').value.trim();
+  const state = document.getElementById('custState').value.trim();
+  const city  = document.getElementById('custCity').value.trim();
+  const house = document.getElementById('custHouse').value.trim();
+
+  if(!name || !phone || !pin || !state || !city || !house){
+    errEl.textContent = 'Please fill in every delivery detail before sending.';
+    return;
+  }
+  if(!/^[0-9]{10}$/.test(phone)){
+    errEl.textContent = 'Enter a valid 10-digit phone number.';
+    return;
+  }
+  if(!/^[0-9]{6}$/.test(pin)){
+    errEl.textContent = 'Enter a valid 6-digit PIN code.';
+    return;
+  }
+
+  const itemsList = entries.map(i => `• ${i.name}  ×${i.qty}  —  ₹${i.price*i.qty}`).join('\n');
+  const total = getTotal();
+
+  const templateParams = {
+    customer_name: name,
+    customer_phone: phone,
+    pin_code: pin,
+    state: state,
+    city: city,
+    house_number: house,
+    order_items: itemsList,
+    order_total: '₹' + total,
+    to_email: SHOP_OWNER_EMAIL
+  };
+
+  const sendBtn = document.getElementById('sendBtn');
+
+  if(!window.emailjs || EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY'){
+    // EmailJS not configured yet — show the shopkeeper what needs to happen
+    statusEl.textContent = '⚠️ EmailJS keys not set up yet — see comments in the code (search "EMAILJS_PUBLIC_KEY").';
+    statusEl.classList.add('err');
+    console.log('Order that would be sent:', templateParams);
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = 'Sending…';
+
+  emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+    .then(() => {
+      statusEl.textContent = '✅ Order sent! We will contact you shortly.';
+      statusEl.classList.add('ok');
+      cart = {};
+      updateCartUI();
+      document.getElementById('orderForm').reset();
+      sendBtn.disabled = false;
+      sendBtn.textContent = '📩 Send Order';
+      setTimeout(closeDrawer, 1800);
+    })
+    .catch((err) => {
+      console.error('EmailJS error:', err);
+      statusEl.textContent = '❌ Could not send order. Please try again or WhatsApp us.';
+      statusEl.classList.add('err');
+      sendBtn.disabled = false;
+      sendBtn.textContent = '📩 Send Order';
+    });
+}
+
+/* =====================================================
+   6) INIT
+   ===================================================== */
+renderCarousel();
+updateCartUI();
+</script>
+
+</body>
+</html>
